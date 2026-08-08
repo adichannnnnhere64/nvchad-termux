@@ -1,5 +1,5 @@
--- Configuración para CSS Language Server
--- Requiere: css-lsp instalado via Mason
+-- CSS Language Server configuration
+-- Requires: css-lsp installed via Mason
 
 local nvlsp = require "nvchad.configs.lspconfig"
 

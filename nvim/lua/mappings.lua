@@ -1,48 +1,48 @@
--- Mapeos personalizados de teclas
+-- Custom key mappings
 require "nvchad.mappings"
 
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
 -- ============================================
--- Mapeos globales
+-- Global mappings
 -- ============================================
 
--- Modo comando
-map("n", ";", ":", { desc = "Entrar en modo comando" })
-map("i", "jk", "<ESC>", { desc = "Salir de modo inserción" })
+-- Command mode
+map("n", ";", ":", { desc = "Enter command mode" })
+map("i", "jk", "<ESC>", { desc = "Exit insert mode" })
 
--- Mover líneas
-map("n", "<A-j>", "<Esc>:m .+1<CR>==", { desc = "Mover línea abajo" })
-map("n", "<A-k>", "<Esc>:m .-2<CR>==", { desc = "Mover línea arriba" })
-map("i", "<A-j>", "<Esc>:m .+1<CR>==", { desc = "Mover línea abajo" })
-map("i", "<A-k>", "<Esc>:m .-2<CR>==", { desc = "Mover línea arriba" })
-map("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Mover selección abajo" })
-map("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Mover selección arriba" })
+-- Move lines
+map("n", "<A-j>", "<Esc>:m .+1<CR>==", { desc = "Move line down" })
+map("n", "<A-k>", "<Esc>:m .-2<CR>==", { desc = "Move line up" })
+map("i", "<A-j>", "<Esc>:m .+1<CR>==", { desc = "Move line down" })
+map("n", "<A-k>", "<Esc>:m .-2<CR>==", { desc = "Move line up" })
+map("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- Splits
-map("n", "<S-h>", "<C-w>h", { desc = "Ir al split izquierdo" })
-map("n", "<S-l>", "<C-w>l", { desc = "Ir al split derecho" })
-map("n", "<S-j>", "<C-w>j", { desc = "Ir al split inferior" })
-map("n", "<S-k>", "<C-w>k", { desc = "Ir al split superior" })
+map("n", "<S-h>", "<C-w>h", { desc = "Go to left split" })
+map("n", "<S-l>", "<C-w>l", { desc = "Go to right split" })
+map("n", "<S-j>", "<C-w>j", { desc = "Go to lower split" })
+map("n", "<S-k>", "<C-w>k", { desc = "Go to upper split" })
 
 -- ============================================
--- Formateo global
+-- Global formatting
 -- ============================================
 map("n", "<leader>fm", function()
   require("conform").format({ async = true, lsp_fallback = true })
-end, { desc = "Formatear código" })
+end, { desc = "Format code" })
 
 -- ============================================
--- IA y asistentes
+-- AI and assistants
 -- ============================================
-map("n", "<leader>aa", ":CodeCompanionChat<CR>", { desc = "CodeCompanion: Abrir chat" })
-map("v", "<leader>aa", ":CodeCompanionChat<CR>", { desc = "CodeCompanion: Chat con selección" })
-map("v", "<leader>ai", ":CodeCompanion<CR>", { desc = "CodeCompanion: Transformar selección" })
-map("n", "<leader>ai", ":CodeCompanion<CR>", { desc = "CodeCompanion: Crear código inline" })
+map("n", "<leader>aa", ":CodeCompanionChat<CR>", { desc = "CodeCompanion: Open chat" })
+map("v", "<leader>aa", ":CodeCompanionChat<CR>", { desc = "CodeCompanion: Chat with selection" })
+map("v", "<leader>ai", ":CodeCompanion<CR>", { desc = "CodeCompanion: Transform selection" })
+map("n", "<leader>ai", ":CodeCompanion<CR>", { desc = "CodeCompanion: Inline code creation" })
 map("n", "<leader>at", ":CodeCompanionChat -t<CR>", { desc = "CodeCompanion: Toggle chat" })
-map("n", "<leader>am", ":CodeCompanionActions<CR>", { desc = "CodeCompanion: Menú de acciones" })
-map("n", "<leader>as", ":CodeCompanionChat -s<CR>", { desc = "CodeCompanion: Cambiar adapter" })
+map("n", "<leader>am", ":CodeCompanionActions<CR>", { desc = "CodeCompanion: Actions menu" })
+map("n", "<leader>as", ":CodeCompanionChat -s<CR>", { desc = "CodeCompanion: Change adapter" })
 
 -- Copilot
 map("i", "<C-l>", function()
@@ -50,59 +50,59 @@ map("i", "<C-l>", function()
   if suggestion ~= "" then
     vim.api.nvim_feedkeys(suggestion, "n", true)
   end
-end, { silent = true, desc = "Copilot: Aceptar sugerencia" })
-map("i", "<C-j>", "copilot#Next()", { expr = true, silent = true, desc = "Copilot: Siguiente" })
-map("i", "<C-k>", "copilot#Previous()", { expr = true, silent = true, desc = "Copilot: Anterior" })
-map("i", "<C-h>", "copilot#Dismiss()", { expr = true, silent = true, desc = "Copilot: Descartar" })
+end, { silent = true, desc = "Copilot: Accept suggestion" })
+map("i", "<C-j>", "copilot#Next()", { expr = true, silent = true, desc = "Copilot: Next" })
+map("i", "<C-k>", "copilot#Previous()", { expr = true, silent = true, desc = "Copilot: Previous" })
+map("i", "<C-h>", "copilot#Dismiss()", { expr = true, silent = true, desc = "Copilot: Dismiss" })
 
 -- ============================================
--- Navegación y búsqueda
+-- Navigation and search
 -- ============================================
-map("n", "<S-l>", ":bnext<CR>", { desc = "Siguiente buffer" })
-map("n", "<S-h>", ":bprevious<CR>", { desc = "Buffer anterior" })
-map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Buscar archivos" })
-map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Buscar texto" })
-map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Buscar buffers" })
-map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Buscar ayuda" })
+map("n", "<S-l>", ":bnext<CR>", { desc = "Next buffer" })
+map("n", "<S-h>", ":bprevious<CR>", { desc = "Previous buffer" })
+map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
+map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Find text" })
+map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Find buffers" })
+map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Find help" })
 
 -- ============================================
--- Splits y ventanas
+-- Splits and windows
 -- ============================================
-map("n", "<leader>sv", "<C-w>v", { desc = "Dividir verticalmente" })
-map("n", "<leader>sh", "<C-w>s", { desc = "Dividir horizontalmente" })
-map("n", "<leader>sq", ":close<CR>", { desc = "Cerrar split" })
-map("n", "<leader>so", ":only<CR>", { desc = "Cerrar otros splits" })
+map("n", "<leader>sv", "<C-w>v", { desc = "Split vertically" })
+map("n", "<leader>sh", "<C-w>s", { desc = "Split horizontally" })
+map("n", "<leader>sq", ":close<CR>", { desc = "Close split" })
+map("n", "<leader>so", ":only<CR>", { desc = "Close other splits" })
 
 -- ============================================
--- Diagnósticos LSP
+-- LSP diagnostics
 -- ============================================
-map("n", "[d", vim.diagnostic.goto_prev, { desc = "Diagnóstico anterior" })
-map("n", "]d", vim.diagnostic.goto_next, { desc = "Diagnóstico siguiente" })
-map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Mostrar diagnóstico" })
-map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Lista de diagnósticos" })
+map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostic list" })
 
 -- ============================================
--- Portapapeles
+-- Clipboard
 -- ============================================
-map("n", "<leader>y", ":%yank<CR>", { desc = "Copiar todo al portapapeles" })
+map("n", "<leader>y", ":%yank<CR>", { desc = "Copy all to clipboard" })
 
 -- ============================================
--- Utilidades
+-- Utilities
 -- ============================================
-map("n", "<leader>sr", ":source $MYVIMRC<CR>", { desc = "Recargar configuración" })
-map("n", "<leader>ch", ":nohlsearch<CR>", { desc = "Limpiar resaltado" })
+map("n", "<leader>sr", ":source $MYVIMRC<CR>", { desc = "Reload configuration" })
+map("n", "<leader>ch", ":nohlsearch<CR>", { desc = "Clear highlight" })
 map("n", "<leader>tw", ":set wrap!<CR>", { desc = "Toggle wrap" })
-map("n", "<leader>tn", ":set relativenumber!<CR>", { desc = "Toggle números relativos" })
+map("n", "<leader>tn", ":set relativenumber!<CR>", { desc = "Toggle relative numbers" })
 
 -- ============================================
--- Plegado de código (nvim-ufo)
+-- Code folding (nvim-ufo)
 -- ============================================
 map("n", "<leader>z", "za", { desc = "Toggle fold" })
-map("n", "<leader>zR", "zR", { desc = "Abrir todos los folds" })
-map("n", "<leader>zM", "zM", { desc = "Cerrar todos los folds" })
+map("n", "<leader>zR", "zR", { desc = "Open all folds" })
+map("n", "<leader>zM", "zM", { desc = "Close all folds" })
 
 -- ============================================
--- Mapeos por tipo de archivo (buffer-local)
+-- Buffer-local keybindings (filetype-specific)
 -- ============================================
 local ft_augroup = vim.api.nvim_create_augroup("ft_specific_mappings", { clear = true })
 
@@ -115,12 +115,12 @@ vim.api.nvim_create_autocmd("FileType", {
 
     -- Bash / Sh / Zsh
     if ft == "bash" or ft == "sh" or ft == "zsh" then
-      map("n", "<leader>fs", ":%!shfmt<CR>", vim.tbl_extend("force", bopts, { desc = "Formatear con shfmt" }))
+      map("n", "<leader>fs", ":%!shfmt<CR>", vim.tbl_extend("force", bopts, { desc = "Format with shfmt" }))
     end
 
     -- SQL
     if ft == "sql" then
-      map("n", "<leader>fq", ":w<CR>:%!psqlformat --spaces=2 %<CR>", vim.tbl_extend("force", bopts, { desc = "Formatear SQL" }))
+      map("n", "<leader>fq", ":w<CR>:%!psqlformat --spaces=2 %<CR>", vim.tbl_extend("force", bopts, { desc = "Format SQL" }))
     end
   end,
 })

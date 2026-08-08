@@ -1,19 +1,19 @@
--- Archivo principal de plugins
--- Este archivo importa todas las categorías de plugins desde sus respectivos módulos
+-- Main plugin file
+-- This file imports all plugin categories from their respective modules
 
 return {
-  -- Importar plugins de LSP
+  -- Import LSP plugins
   { import = "plugins.lsp" },
 
-  -- Importar plugins de autocompletado
+  -- Import completion plugins
   { import = "plugins.completion" },
 
-  -- Importar plugins de formateo
+  -- Import formatting plugins
   { import = "plugins.formatting" },
 
-  -- Importar plugins de UI
+  -- Import UI plugins
   { import = "plugins.ui" },
 
-  -- Importar plugins de IA
+  -- Import AI plugins
   { import = "plugins.ai" },
 }

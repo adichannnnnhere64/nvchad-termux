@@ -1,8 +1,8 @@
--- Plugins de formateo de código
--- Configuración de conform.nvim y formatters
+-- Code formatting plugins
+-- Configuration of conform.nvim and formatters
 
 return {
-  -- Conform.nvim - Formateador ligero y rápido
+  -- Conform.nvim - Lightweight and fast formatter
   {
     "stevearc/conform.nvim",
     event = "BufWritePre",

@@ -1,4 +1,4 @@
--- Resaltado de sintaxis con Treesitter
+-- Syntax highlighting with Treesitter
 return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",

@@ -1,7 +1,7 @@
 local cmp = require "cmp"
 local luasnip = require "luasnip"
 
--- Cargar snippets personalizados
+-- Load custom snippets
 require "configs.snippets"
 
 cmp.setup {

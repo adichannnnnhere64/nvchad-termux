@@ -1,15 +1,15 @@
--- Configuración de UI
--- Centraliza las configuraciones de interfaz de usuario
+-- UI configuration
+-- Centralizes UI configuration
 
 local M = {}
 
--- Configuración de notificaciones
+-- Notification configuration
 M.notify = {
   timeout = 3000,
   top_down = false,
 }
 
--- Configuración de which-key
+-- Which-key configuration
 M.which_key = {
   plugins = {
     marks = true,
@@ -21,7 +21,7 @@ M.which_key = {
   },
 }
 
--- Configuración de indent-blankline
+-- Indent-blankline configuration
 M.indent_blankline = {
   indent = {
     char = "│",
@@ -31,7 +31,7 @@ M.indent_blankline = {
   },
 }
 
--- Configuración de bufferline
+-- Bufferline configuration
 M.bufferline = {
   options = {
     modified_icon = "●",
@@ -51,7 +51,7 @@ M.bufferline = {
   },
 }
 
--- Configuración de lualine
+-- Lualine configuration
 M.lualine = {
   options = {
     theme = "auto",
@@ -73,7 +73,7 @@ M.lualine = {
   },
 }
 
--- Configuración de scrollbar
+-- Scrollbar configuration
 M.scrollbar = {
   handlers = {
     cursor = true,

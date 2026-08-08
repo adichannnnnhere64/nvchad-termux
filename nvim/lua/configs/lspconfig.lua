@@ -1,10 +1,10 @@
--- Load defaults from NvChad (configura on_attach, on_init, capabilities)
+-- Load defaults from NvChad (configures on_attach, on_init, capabilities)
 require("nvchad.configs.lspconfig").defaults()
 
 local nvlsp = require "nvchad.configs.lspconfig"
 
 -- ============================================
--- Servidores por defecto (siempre habilitados)
+-- Default servers (always enabled)
 -- ============================================
 local default_servers = {
   "bashls",
@@ -19,7 +19,7 @@ for _, lsp in ipairs(default_servers) do
   vim.lsp.enable(lsp)
 end
 
--- Config personalizada para tailwindcss
+-- Custom configuration for tailwindcss
 vim.lsp.config("tailwindcss", {
   on_attach = nvlsp.on_attach,
   on_init = nvlsp.on_init,
@@ -41,7 +41,7 @@ vim.lsp.config("tailwindcss", {
     },
   },
 })
--- Config personalizada para ts_ls con inlayHints
+-- Custom configuration for ts_ls with inlayHints
 vim.lsp.config("ts_ls", {
   on_attach = nvlsp.on_attach,
   on_init = nvlsp.on_init,
@@ -71,12 +71,12 @@ vim.lsp.config("ts_ls", {
     },
   },
 })
--- NOTA: ts_ls se habilita on-demand via FileType autocommand (no al startup)
+-- NOTE: ts_ls is enabled on-demand via FileType autocommand (not at startup)
 
 -- ============================================
--- Helper: instalar paquete de Termux si no existe
+-- Helper: install Termux package if not present
 -- ============================================
--- pkg_names puede ser string o tabla de strings (para casos como glibc-repo + glibc)
+-- pkg_names can be string or table of strings (for cases like glibc-repo + glibc)
 local function ensure_termux_pkg(pkg_names, cb)
   if not pkg_names then if cb then cb() end return end
   local names = type(pkg_names) == "table" and pkg_names or { pkg_names }
@@ -88,13 +88,13 @@ local function ensure_termux_pkg(pkg_names, cb)
     local ok = vim.fn.system("dpkg -s " .. name .. " 2>/dev/null | grep -q 'Status: install ok installed'")
     if vim.v.shell_error == 0 then install_next(idx + 1) return end
 
-    vim.notify(string.format("Instalando %s via Termux...", name), vim.log.levels.INFO)
+    vim.notify(string.format("Installing %s via Termux...", name), vim.log.levels.INFO)
     vim.fn.jobstart({ "pkg", "install", "-y", name }, {
       on_exit = function(_, code)
         if code == 0 then
-          vim.notify(string.format("%s instalado", name), vim.log.levels.INFO)
+          vim.notify(string.format("%s installed", name), vim.log.levels.INFO)
         else
-          vim.notify(string.format("Error instalando %s", name), vim.log.levels.ERROR)
+          vim.notify(string.format("Error installing %s", name), vim.log.levels.ERROR)
         end
         install_next(idx + 1)
       end,
@@ -105,10 +105,10 @@ local function ensure_termux_pkg(pkg_names, cb)
 end
 
 -- ============================================
--- Servidores on-demand (se instalan al abrir el archivo)
+-- On-demand servers (installed when opening the file)
 -- ============================================
--- Mapeo: filetype -> { server, mason, bin, ts, pkg, mason_fmt }
--- pkg: paquete de Termux a instalar (string o tabla)
+-- Mapping: filetype -> { server, mason, bin, ts, pkg, mason_fmt }
+-- pkg: Termux package to install (string or table)
 local on_demand = {
   python =           { server = "pyright", mason = "pyright", bin = "pyright-langserver",               ts = "python",     pkg = "python",          mason_fmt = { "black" } },
   go =               { server = "gopls",   mason = "gopls",   bin = "gopls",                            ts = "go",         pkg = "golang",          mason_fmt = {} },
@@ -134,7 +134,7 @@ local on_demand = {
   kotlin =           { server = "kotlin_language_server", mason = "kotlin-language-server", bin = "kotlin-language-server", ts = "kotlin", pkg = nil, mason_fmt = { "ktfmt" } },
 }
 
--- Registrar configs de servidores on-demand (sin enable)
+-- Register on-demand server configs (without enable)
 for _, cfg in pairs(on_demand) do
   vim.lsp.config(cfg.server, {
     on_attach = nvlsp.on_attach,
@@ -143,14 +143,14 @@ for _, cfg in pairs(on_demand) do
   })
 end
 
--- Evita instalar el mismo paquete Mason dos veces
+-- Avoid installing the same Mason package twice
 local lazy_installing = {}
 
 -- ============================================
--- Autocomando: instalación y activación lazy de LSP + Treesitter
+-- Autocommand: lazy installation and activation of LSP + Treesitter
 -- ============================================
--- Usa vim.schedule para asegurar que mason/lspconfig/treesitter ya cargaron
--- (pueden cargar en VeryLazy, después del startup inicial)
+-- Uses vim.schedule to ensure mason/lspconfig/treesitter are already loaded
+-- (they may load in VeryLazy, after initial startup)
 local lazy_lsp_augroup = vim.api.nvim_create_augroup("lazy_lsp_setup", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -161,7 +161,7 @@ vim.api.nvim_create_autocmd("FileType", {
     local cfg = on_demand[ft]
     if not cfg then return end
 
-    -- Helper: poll para habilitar LSP cuando el binario esté disponible
+    -- Helper: poll to enable LSP when the binary is available
     local function try_enable_lsp()
       local timer, done, n = vim.uv.new_timer(), false, 0
       timer:start(1000, 1000, vim.schedule_wrap(function()
@@ -172,15 +172,15 @@ vim.api.nvim_create_autocmd("FileType", {
         done = true; timer:close()
         pcall(vim.lsp.enable, cfg.server)
         if #vim.lsp.get_clients({ name = cfg.server, bufnr = buf }) > 0 then
-          vim.notify(string.format("%s listo", cfg.server), vim.log.levels.INFO)
+          vim.notify(string.format("%s ready", cfg.server), vim.log.levels.INFO)
         end
       end))
     end
 
-    -- 0. Instalar runtime del lenguaje via Termux si hace falta
+    -- 0. Install language runtime via Termux if needed
     ensure_termux_pkg(cfg.pkg)
 
-    -- 1. LSP server (solo si no hay cliente activo)
+    -- 1. LSP server (only if no active client)
     local clients = vim.lsp.get_clients({ name = cfg.server, bufnr = buf })
     if #clients == 0 then
       if vim.fn.executable(cfg.bin) == 1 then
@@ -197,7 +197,7 @@ vim.api.nvim_create_autocmd("FileType", {
             try_enable_lsp()
           elseif not lazy_installing[cfg.mason] then
             lazy_installing[cfg.mason] = true
-            vim.notify(string.format("Instalando %s via Mason...", cfg.mason), vim.log.levels.INFO)
+            vim.notify(string.format("Installing %s via Mason...", cfg.mason), vim.log.levels.INFO)
             if cfg.mason == "sqlls" then
               vim.env.GYP_DEFINES = "android_ndk_path=''"
             end
@@ -210,7 +210,7 @@ vim.api.nvim_create_autocmd("FileType", {
       end
     end
 
-    -- 2. Formatters + Treesitter (siempre, aunque el LSP ya esté activo)
+    -- 2. Formatters + Treesitter (always, even if LSP is already active)
     vim.schedule(function()
       local ok, mason_registry = pcall(require, "mason-registry")
       if not ok then return end
@@ -220,13 +220,13 @@ vim.api.nvim_create_autocmd("FileType", {
           lazy_installing[fm] = true
           local ok3, pkg_fmt = pcall(mason_registry.get_package, fm)
           if ok3 and not pkg_fmt:is_installed() then
-            vim.notify(string.format("Instalando formatter %s...", fm), vim.log.levels.INFO)
+            vim.notify(string.format("Installing formatter %s...", fm), vim.log.levels.INFO)
             pkg_fmt:install()
           end
         end
       end
 
-      -- TailwindCSS: instalar y habilitar para archivos web
+      -- TailwindCSS: install and enable for web files
       pcall(function()
         local web_fts = { "html", "css", "javascript", "typescript", "javascriptreact", "typescriptreact" }
         if vim.tbl_contains(web_fts, ft) then
@@ -234,7 +234,7 @@ vim.api.nvim_create_autocmd("FileType", {
           if ok4 then
             if not tw_pkg:is_installed() and not lazy_installing["tailwindcss-language-server"] then
               lazy_installing["tailwindcss-language-server"] = true
-              vim.notify("Instalando tailwindcss-language-server via Mason...", vim.log.levels.INFO)
+              vim.notify("Installing tailwindcss-language-server via Mason...", vim.log.levels.INFO)
               tw_pkg:on("install:success", function()
                 vim.schedule(function()
                   pcall(vim.lsp.enable, "tailwindcss")
@@ -260,7 +260,7 @@ vim.api.nvim_create_autocmd("FileType", {
           return
         end
 
-        vim.notify(string.format("Instalando parser treesitter para %s...", ts_parser), vim.log.levels.INFO)
+        vim.notify(string.format("Installing treesitter parser for %s...", ts_parser), vim.log.levels.INFO)
         vim.cmd("TSInstall " .. ts_parser)
 
         local done, n = false, 0
@@ -272,7 +272,7 @@ vim.api.nvim_create_autocmd("FileType", {
           if not parser_installed(ts_parser) then return end
           done = true; timer:close()
           pcall(vim.treesitter.start, buf)
-          vim.notify(string.format("Parser %s listo", ts_parser), vim.log.levels.INFO)
+          vim.notify(string.format("Parser %s ready", ts_parser), vim.log.levels.INFO)
         end))
       end
     end)
@@ -280,14 +280,14 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- ============================================
--- Comando manual: ReinstallLang {python|go|c|cpp|php|rust|lua}
--- Fuerza reinstalación de LSP + formatters + treesitter
+-- Manual command: ReinstallLang {python|go|c|cpp|php|rust|lua}
+-- Forces reinstallation of LSP + formatters + treesitter
 -- ============================================
 vim.api.nvim_create_user_command("ReinstallLang", function(args)
   local ft = args.args
   local cfg = on_demand[ft]
   if not cfg then
-    vim.notify("Lenguaje no soportado. Usa: python, go, c, cpp, cs, php, rust, lua, bash, sh, zsh, html, css, json, yaml, dockerfile, javascript, typescript, javascriptreact, typescriptreact, sql, kotlin", vim.log.levels.ERROR)
+    vim.notify("Language not supported. Use: python, go, c, cpp, cs, php, rust, lua, bash, sh, zsh, html, css, json, yaml, dockerfile, javascript, typescript, javascriptreact, typescriptreact, sql, kotlin", vim.log.levels.ERROR)
     return
   end
 
@@ -319,10 +319,10 @@ vim.api.nvim_create_user_command("ReinstallLang", function(args)
     if vim.fn.executable(cfg.bin) ~= 1 then return end
     done = true; timer:close()
     pcall(vim.lsp.enable, cfg.server)
-    vim.notify(string.format("%s reinstalado para %s", cfg.server, ft), vim.log.levels.INFO)
+    vim.notify(string.format("%s reinstalled for %s", cfg.server, ft), vim.log.levels.INFO)
   end))
 
-  vim.notify(string.format("Reinstalando herramientas para %s...", ft), vim.log.levels.INFO)
+  vim.notify(string.format("Reinstalling tools for %s...", ft), vim.log.levels.INFO)
 end, {
   nargs = 1,
   complete = function()
@@ -332,5 +332,5 @@ end, {
     end
     return fts
   end,
-  desc = "Reinstala LSP, formatters y treesitter para un lenguaje",
+  desc = "Reinstall LSP, formatters and treesitter for a language",
 })

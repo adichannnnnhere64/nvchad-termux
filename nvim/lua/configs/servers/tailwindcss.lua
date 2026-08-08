@@ -1,5 +1,5 @@
--- Configuración para Tailwind CSS Language Server
--- Requiere: tailwindcss-language-server instalado via Mason
+-- Tailwind CSS Language Server configuration
+-- Requires: tailwindcss-language-server installed via Mason
 
 local nvlsp = require "nvchad.configs.lspconfig"
 

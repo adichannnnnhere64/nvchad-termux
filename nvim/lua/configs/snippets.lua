@@ -4,13 +4,13 @@ local t = ls.text_node
 local i = ls.insert_node
 
 local jsx_tsx_snippets = {
-  -- Estructura básica
+  -- Basic structure
   s("html", { t { "<html>" }, i(0), t { "</html>" } }),
   s("head", { t { "<head>" }, i(0), t { "</head>" } }),
   s("body", { t { "<body>" }, i(0), t { "</body>" } }),
   s("title", { t { "<title>" }, i(0), t { "</title>" } }),
 
-  -- Encabezados
+  -- Headings
   s("h1", { t { "<h1>" }, i(0), t { "</h1>" } }),
   s("h2", { t { "<h2>" }, i(0), t { "</h2>" } }),
   s("h3", { t { "<h3>" }, i(0), t { "</h3>" } }),
@@ -18,7 +18,7 @@ local jsx_tsx_snippets = {
   s("h5", { t { "<h5>" }, i(0), t { "</h5>" } }),
   s("h6", { t { "<h6>" }, i(0), t { "</h6>" } }),
 
-  -- Texto y formateo
+  -- Text and formatting
   s("p", { t { "<p>" }, i(0), t { "</p>" } }),
   s("blockquote", { t { "<blockquote>" }, i(0), t { "</blockquote>" } }),
   s("pre", { t { "<pre>" }, i(0), t { "</pre>" } }),
@@ -26,7 +26,7 @@ local jsx_tsx_snippets = {
   s("hr", { t { "<hr />" } }),
   s("br", { t { "<br />" } }),
 
-  -- Elementos en línea
+  -- Inline elements
   s("a", { t { '<a href="' }, i(0), t { '">' }, i(1), t { "</a>" } }),
   s("span", { t { "<span>" }, i(0), t { "</span>" } }),
   s("strong", { t { "<strong>" }, i(0), t { "</strong>" } }),
@@ -43,12 +43,12 @@ local jsx_tsx_snippets = {
   s("cite", { t { "<cite>" }, i(0), t { "</cite>" } }),
   s("time", { t { "<time>" }, i(0), t { "</time>" } }),
 
-  -- Listas
+  -- Lists
   s("ul", { t { "<ul>" }, i(0), t { "</ul>" } }),
   s("ol", { t { "<ol>" }, i(0), t { "</ol>" } }),
   s("li", { t { "<li>" }, i(0), t { "</li>" } }),
 
-  -- Tablas
+  -- Tables
   s("table", { t { "<table>" }, i(0), t { "</table>" } }),
   s("thead", { t { "<thead>" }, i(0), t { "</thead>" } }),
   s("tbody", { t { "<tbody>" }, i(0), t { "</tbody>" } }),
@@ -57,7 +57,7 @@ local jsx_tsx_snippets = {
   s("td", { t { "<td>" }, i(0), t { "</td>" } }),
   s("caption", { t { "<caption>" }, i(0), t { "</caption>" } }),
 
-  -- Formularios
+  -- Forms
   s("form", { t { "<form>" }, i(0), t { "</form>" } }),
   s("input", { t { '<input type="' }, i(0), t { '" />' } }),
   s("textarea", { t { "<textarea>" }, i(0), t { "</textarea>" } }),
@@ -70,7 +70,7 @@ local jsx_tsx_snippets = {
   s("datalist", { t { "<datalist>" }, i(0), t { "</datalist>" } }),
   s("output", { t { "<output>" }, i(0), t { "</output>" } }),
 
-  -- Multimedia y gráficos
+  -- Multimedia and graphics
   s("img", { t { '<img src="' }, i(0), t { '" alt="' }, i(1), t { '" />' } }),
   s("video", { t { "<video>" }, i(0), t { "</video>" } }),
   s("audio", { t { "<audio>" }, i(0), t { "</audio>" } }),
@@ -79,7 +79,7 @@ local jsx_tsx_snippets = {
   s("canvas", { t { "<canvas>" }, i(0), t { "</canvas>" } }),
   s("svg", { t { "<svg>" }, i(0), t { "</svg>" } }),
 
-  -- Elementos semánticos
+  -- Semantic elements
   s("header", { t { "<header>" }, i(0), t { "</header>" } }),
   s("footer", { t { "<footer>" }, i(0), t { "</footer>" } }),
   s("nav", { t { "<nav>" }, i(0), t { "</nav>" } }),
@@ -93,13 +93,13 @@ local jsx_tsx_snippets = {
   s("details", { t { "<details>" }, i(0), t { "</details>" } }),
   s("summary", { t { "<summary>" }, i(0), t { "</summary>" } }),
 
-  -- Otros
+  -- Other elements
   s("script", { t { "<script>" }, i(0), t { "</script>" } }),
   s("style", { t { "<style>" }, i(0), t { "</style>" } }),
   s("noscript", { t { "<noscript>" }, i(0), t { "</noscript>" } }),
   s("template", { t { "<template>" }, i(0), t { "</template>" } }),
 
-  -- Etiquetas auto-cerradas adicionales
+  -- Additional self-closing tags
   s("meta", { t { '<meta name="' }, i(0), t { '" content="' }, i(1), t { '" />' } }),
   s("link", { t { '<link rel="' }, i(0), t { '" href="' }, i(1), t { '" />' } }),
   s("area", { t { '<area shape="' }, i(0), t { '" />' } }),

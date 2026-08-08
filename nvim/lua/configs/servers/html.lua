@@ -1,5 +1,5 @@
--- Configuración para HTML Language Server
--- Requiere: html-lsp instalado via Mason
+-- HTML Language Server configuration
+-- Requires: html-lsp installed via Mason
 
 local nvlsp = require "nvchad.configs.lspconfig"
 

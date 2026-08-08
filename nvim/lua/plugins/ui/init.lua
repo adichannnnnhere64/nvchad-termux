@@ -1,8 +1,8 @@
--- Plugins de interfaz de usuario
--- Temas, barras de estado, buffers, etc.
+-- UI plugins
+-- Themes, statusline, buffers, etc.
 
 return {
-  -- Barra de estado
+  -- Statusline
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
@@ -33,7 +33,7 @@ return {
     },
   },
 
-  -- Notificaciones
+  -- Notifications
   {
     "rcarriga/nvim-notify",
     event = "VeryLazy",
@@ -43,13 +43,13 @@ return {
     },
   },
 
-  -- Iconos
+  -- Icons
   {
     "nvim-tree/nvim-web-devicons",
     lazy = true,
   },
 
-  -- Which key - Muestra atajos de teclado
+  -- Which key - Shows key bindings
   {
     "folke/which-key.nvim",
     event = "VeryLazy",

@@ -1,5 +1,5 @@
--- Configuración para TypeScript Language Server (ts_ls)
--- Requiere: typescript-language-server instalado via Mason
+-- TypeScript Language Server (ts_ls) configuration
+-- Requires: typescript-language-server installed via Mason
 
 local nvlsp = require "nvchad.configs.lspconfig"
 

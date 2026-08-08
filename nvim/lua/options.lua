@@ -1,5 +1,5 @@
--- Opciones personalizadas de Neovim
--- Extiende las opciones por defecto de NvChad
+-- Custom Neovim options
+-- Extends default NvChad options
 
 require "nvchad.options"
 
@@ -7,26 +7,26 @@ local o = vim.opt
 local g = vim.g
 
 -- ============================================
--- Fix para Termux/Android - Directorio temporal
+-- Fix for Termux/Android - Temporary directory
 -- ============================================
 
--- /tmp no existe en Android, usar ~/.cache/nvim/tmp
+-- /tmp does not exist on Android, use ~/.cache/nvim/tmp
 local temp_dir = vim.env.HOME .. "/.cache/nvim/tmp"
 vim.fn.mkdir(temp_dir, "p")
 
--- Establecer variables de entorno para directorio temporal
--- XDG_RUNTIME_DIR es usado por plenary.curl para archivos temporales
+-- Set environment variables for temporary directory
+-- XDG_RUNTIME_DIR is used by plenary.curl for temporary files
 vim.env.TMPDIR = temp_dir
 vim.env.TEMP = temp_dir
 vim.env.TMP = temp_dir
 vim.env.XDG_RUNTIME_DIR = temp_dir
 
--- Override de vim.fn.tempname() para usar nuestro directorio
--- Esto afecta a TODAS las llamadas que generen archivos temporales
+-- Override vim.fn.tempname() to use our directory
+-- This affects ALL calls that generate temporary files
 local original_tempname = vim.fn.tempname
 vim.fn.tempname = function()
     local temp = original_tempname()
-    -- Si tempname devuelve algo en /tmp, redirigir a nuestro directorio
+    -- If tempname returns something in /tmp, redirect to our directory
     if temp and temp:match("^/tmp/") then
         local filename = vim.fn.fnamemodify(temp, ":t")
         return temp_dir .. "/" .. filename
@@ -35,73 +35,73 @@ vim.fn.tempname = function()
 end
 
 -- ============================================
--- Opciones generales
+-- General options
 -- ============================================
 
--- Línea de cursor
-o.cursorlineopt = "both" -- Muestra cursorline en número de línea y texto
+-- Cursor line
+o.cursorlineopt = "both" -- Shows cursorline on line number and text
 
--- Números de línea
-o.relativenumber = true -- Números de línea relativos
-o.number = true -- Muestra número de línea absoluto
+-- Line numbers
+o.relativenumber = true -- Relative line numbers
+o.number = true -- Shows absolute line number
 
--- Búsqueda
-o.ignorecase = true -- Ignorar mayúsculas en búsquedas
-o.smartcase = true -- Usar mayúsculas si hay mayúsculas en el patrón
-o.hlsearch = true -- Resaltar resultados de búsqueda
+-- Search
+o.ignorecase = true -- Ignore case in searches
+o.smartcase = true -- Use case sensitive if pattern has uppercase
+o.hlsearch = true -- Highlight search results
 
--- Tabulación y sangría
-o.tabstop = 2 -- Número de espacios que representa un tab
-o.shiftwidth = 2 -- Número de espacios para autoindent
-o.expandtab = true -- Expandir tabs a espacios
-o.autoindent = true -- Copiar sangría de la línea anterior
-o.smartindent = true -- Sangría inteligente
+-- Tab and indentation
+o.tabstop = 2 -- Number of spaces that represents a tab
+o.shiftwidth = 2 -- Number of spaces for autoindent
+o.expandtab = true -- Expand tabs to spaces
+o.autoindent = true -- Copy indentation from previous line
+o.smartindent = true -- Smart indentation
 
--- Líneas y columnas
-o.wrap = true -- Ajustar líneas largas
-o.linebreak = true -- Romper en límites de palabras
-o.breakindent = true -- Sangrar líneas envueltas
-o.scrolloff = 8 -- Líneas de margen al hacer scroll
-o.sidescrolloff = 8 -- Columnas de margen al hacer scroll lateral
+-- Lines and columns
+o.wrap = true -- Wrap long lines
+o.linebreak = true -- Break at word boundaries
+o.breakindent = true -- Indent wrapped lines
+o.scrolloff = 8 -- Scroll margin lines
+o.sidescrolloff = 8 -- Scroll margin columns
 
 -- Split windows
-o.splitright = true -- Abrir splits verticales a la derecha
-o.splitbelow = true -- Abrir splits horizontales abajo
+o.splitright = true -- Open vertical splits to the right
+o.splitbelow = true -- Open horizontal splits below
 
--- Portapapeles
-o.clipboard = "unnamedplus" -- Usar el portapapeles del sistema
+-- Clipboard
+o.clipboard = "unnamedplus" -- Use system clipboard
 
--- Persistencia de undo
-o.undofile = true -- Guardar undo en archivo
-o.undolevels = 10000 -- Máximo nivel de undo
+-- Undo persistence
+o.undofile = true -- Save undo to file
+o.undolevels = 10000 -- Maximum undo levels
 
--- Tiempo de espera para mapeos y teclas
-o.timeoutlen = 300 -- Tiempo para mapeos (ms)
-o.updatetime = 200 -- Tiempo para trigger de eventos (ms)
+-- Timeout for mappings and keys
+o.timeoutlen = 300 -- Timeout for mappings (ms)
+o.updatetime = 200 -- Timeout for event triggers (ms)
 
--- Plegado de código
-o.foldlevel = 99 -- No plegar nada al abrir un archivo
+-- Code folding
+o.foldlevel = 99 -- Don't fold anything when opening a file
 o.foldlevelstart = 99
 
--- Colores y apariencia
-o.termguicolors = true -- Soporte para colores true color
-o.signcolumn = "yes" -- Siempre mostrar columna de signos
+-- Colors and appearance
+o.termguicolors = true -- True color support
+o.signcolumn = "yes" -- Always show sign column
 
 -- Backspace
-o.backspace = "indent,eol,start" -- Comportamiento del backspace
+o.backspace = "indent,eol,start" -- Backspace behavior
 
 -- ============================================
--- Variables globales personalizadas
+-- Custom global variables
 -- ============================================
 
--- Leader key (ya definido en init.lua)
+-- Leader key (already defined in init.lua)
 -- g.mapleader = " "
 
 -- ============================================
--- Autocomandos personalizados
+-- Custom autocommands
 -- ============================================
 
--- Resaltar búsqueda al escribir
+-- Highlight search while typing
 vim.api.nvim_create_autocmd("CmdlineEnter", {
   pattern = "/",
   callback = function()
@@ -116,11 +116,11 @@ vim.api.nvim_create_autocmd("CmdlineLeave", {
   end,
 })
 
--- Eliminar línea en blanco al final del archivo al guardar
+-- Delete blank line at end of file when saving
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = "*",
   callback = function()
-    -- Opcional: eliminar whitespace al final de las líneas
+    -- Optional: delete trailing whitespace at end of lines
     -- vim.cmd([[%s/\s\+$//e]])
   end,
 })

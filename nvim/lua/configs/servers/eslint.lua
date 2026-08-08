@@ -1,5 +1,5 @@
--- Configuración para ESLint LSP
--- Requiere: eslint-lsp o eslint_d instalado via Mason
+-- ESLint LSP configuration
+-- Requires: eslint-lsp or eslint_d installed via Mason
 
 local nvlsp = require "nvchad.configs.lspconfig"
 

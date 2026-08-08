@@ -1,6 +1,6 @@
--- Plugins de LSP, análisis de código y herramientas de lenguaje
+-- LSP, code analysis, and language tools plugins
 return {
-  -- LSP principal - neovim nvim-lspconfig
+  -- Main LSP - neovim nvim-lspconfig
   {
     "neovim/nvim-lspconfig",
     event = "VeryLazy",
@@ -9,7 +9,7 @@ return {
     end,
   },
 
-  -- Gestor de servidores LSP y herramientas
+  -- LSP server manager and tools
   {
     "williamboman/mason.nvim",
     cmd = "Mason",
@@ -25,20 +25,20 @@ return {
     },
   },
 
-  -- Mason LSP Config - integra mason con lspconfig
+  -- Mason LSP Config - integrates mason with lspconfig
   {
     "williamboman/mason-lspconfig.nvim",
     lazy = true,
   },
 
-  -- Diagnóstico y UI de LSP
+  -- LSP diagnostics and UI
   {
     "folke/trouble.nvim",
     event = "VeryLazy",
     opts = {},
   },
 
-  -- Autotag - cierre automático y rename de etiquetas HTML/JSX/TSX
+  -- Autotag - auto-close and rename HTML/JSX/TSX tags
   {
     "windwp/nvim-ts-autotag",
     event = "InsertEnter",
@@ -48,14 +48,14 @@ return {
     end,
   },
 
-  -- Navegación de símbolos
+  -- Symbol navigation
   {
-    "simrat39/symbols-outline.nvim",
+    "simat39/symbols-outline.nvim",
     cmd = "SymbolsOutline",
     opts = {},
   },
 
-  -- Plegado de código con nvim-ufo
+  -- Code folding with nvim-ufo
   {
     "kevinhwang91/nvim-ufo",
     dependencies = {

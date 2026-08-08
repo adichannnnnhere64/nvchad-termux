@@ -1,5 +1,5 @@
--- Plugins de IA y asistencia de código
--- GitHub Copilot y CodeCompanion
+-- AI and code assistance plugins
+-- GitHub Copilot and CodeCompanion
 
 return {
   -- GitHub Copilot
@@ -12,13 +12,13 @@ return {
     end,
   },
 
-  -- CodeCompanion - Asistente de IA multiproveedor
+  -- CodeCompanion - Multi-provider AI assistant
   {
     "olimorris/codecompanion.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
-      "stevearc/dressing.nvim", -- opcional, para mejor UI
+      "stevearc/dressing.nvim", -- optional, for better UI
     },
     event = "VeryLazy",
     config = function()
@@ -70,7 +70,7 @@ return {
         },
         strategies = {
           chat = {
-            adapter = "mistral", -- adapter por defecto (Mistral funciona mejor en Termux)
+            adapter = "mistral", -- default adapter (Mistral works better on Termux)
           },
           inline = {
             adapter = "mistral",
