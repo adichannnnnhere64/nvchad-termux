@@ -50,7 +50,7 @@ return {
 
   -- Symbol navigation
   {
-    "simat39/symbols-outline.nvim",
+    "simrat39/symbols-outline.nvim",
     cmd = "SymbolsOutline",
     opts = {},
   },
