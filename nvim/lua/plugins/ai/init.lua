@@ -67,8 +67,8 @@ return {
       },
 
       interactions = {
-        chat = { adapter = "cactus" },
-        inline = { adapter = "cactus" },
+        chat = { adapter = "mistral" },
+        inline = { adapter = "mistral" },
       },
 
       display = {
