@@ -23,6 +23,10 @@ local options = {
   },
 
   formatters = {
+    -- termux stylua
+    stylua = {
+      command = "/data/data/com.termux/files/usr/bin/stylua",
+    },
     ktfmt = {
       command = "ktfmt",
     },

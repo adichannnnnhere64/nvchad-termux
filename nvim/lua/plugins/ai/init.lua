@@ -12,78 +12,68 @@ return {
     end,
   },
 
-  -- CodeCompanion - Multi-provider AI assistant
+  -- CodeCompanion
   {
     "olimorris/codecompanion.nvim",
+    cmd = {
+      "CodeCompanion",
+      "CodeCompanionChat",
+      "CodeCompanionActions",
+      "CodeCompanionCLI",
+      "CodeCompanionCodeReview",
+    },
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
-      "stevearc/dressing.nvim", -- optional, for better UI
     },
-    event = "VeryLazy",
-    config = function()
-      require("codecompanion").setup {
-        adapters = {
-          -- OpenAI
+    opts = {
+      adapters = {
+        http = {
           openai = function()
             return require("codecompanion.adapters").extend("openai", {
-              env = {
-                api_key = "OPENAI_API_KEY",
-              },
-              schema = {
-                model = {
-                  default = "gpt-4o",
-                },
-              },
+              env = { api_key = "OPENAI_API_KEY" },
+              schema = { model = { default = "gpt-4o" } },
             })
           end,
-          -- Mistral AI
           mistral = function()
-            return require("codecompanion.adapters").extend("openai_compatible", {
-              name = "Mistral",
-              env = {
-                api_key = "MISTRAL_API_KEY",
-              },
-              schema = {
-                model = {
-                  default = "mistral-large-latest",
-                },
-                api_base = {
-                  default = "https://api.mistral.ai/v1",
-                },
-              },
+            return require("codecompanion.adapters").extend("mistral", {
+              env = { api_key = "MISTRAL_API_KEY" },
+              schema = { model = { default = "mistral-large-latest" } },
             })
           end,
-          -- Anthropic (Claude)
           anthropic = function()
             return require("codecompanion.adapters").extend("anthropic", {
+              env = { api_key = "ANTHROPIC_API_KEY" },
+              schema = { model = { default = "claude-sonnet-4-20250514" } },
+            })
+          end,
+          cactus = function()
+            return require("codecompanion.adapters").extend("openai_compatible", {
+              name = "Cactus",
               env = {
-                api_key = "ANTHROPIC_API_KEY",
+                api_key = "sk-no-key-required",
+                url = "http://127.0.0.1:8000",
               },
               schema = {
-                model = {
-                  default = "claude-sonnet-4-20250514",
-                },
+                model = { default = "gemma-4-E2B-it" },
+              },
+              opts = {
+                -- Use non-streaming requests: avoids half-delivered SSE streams
+                stream = false,
               },
             })
           end,
         },
-        strategies = {
-          chat = {
-            adapter = "mistral", -- default adapter (Mistral works better on Termux)
-          },
-          inline = {
-            adapter = "mistral",
-          },
-        },
-        opts = {
-          display = {
-            chat = {
-              show_settings = true,
-            },
-          },
-        },
-      }
-    end,
+      },
+
+      interactions = {
+        chat = { adapter = "cactus" },
+        inline = { adapter = "cactus" },
+      },
+
+      display = {
+        chat = { show_settings = true },
+      },
+    },
   },
 }
