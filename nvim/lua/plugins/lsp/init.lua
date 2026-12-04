@@ -3,7 +3,10 @@ return {
   -- Main LSP - neovim nvim-lspconfig
   {
     "neovim/nvim-lspconfig",
-    event = "VeryLazy",
+    -- VeryLazy alone is too late for `nvim somefile.py`: the FileType event has
+    -- already fired by the time the on-demand autocmd is registered, so the
+    -- first buffer never gets a server. BufReadPre lands before FileType.
+    event = { "BufReadPre", "VeryLazy" },
     config = function()
       require "configs.lspconfig"
     end,

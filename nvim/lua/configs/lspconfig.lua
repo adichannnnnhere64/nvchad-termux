@@ -3,6 +3,16 @@ require("nvchad.configs.lspconfig").defaults()
 
 local nvlsp = require "nvchad.configs.lspconfig"
 
+-- Mason-installed servers must be on PATH before mason.nvim loads: the on-demand
+-- handler below gates on vim.fn.executable(), and mason only prepends its bin
+-- directory once its own VeryLazy event fires.
+do
+  local mason_bin = vim.fn.stdpath "data" .. "/mason/bin"
+  if vim.fn.isdirectory(mason_bin) == 1 and not vim.env.PATH:find(mason_bin, 1, true) then
+    vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
+  end
+end
+
 -- ============================================
 -- Default servers (always enabled)
 -- ============================================
