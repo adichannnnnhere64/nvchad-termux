@@ -14,6 +14,9 @@ return {
   -- Import UI plugins
   { import = "plugins.ui" },
 
+  -- Import navigation plugins (neo-tree)
+  { import = "plugins.navigation" },
+
   -- Import tool plugins (toggleterm)
   { import = "plugins.tools" },
 

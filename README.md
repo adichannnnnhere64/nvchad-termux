@@ -148,6 +148,7 @@ nvim/
 │       ├── completion/      # Completion plugins (nvim-cmp, LuaSnip)
 │       ├── formatting/      # Formatting plugins (conform.nvim)
 │       ├── lsp/             # LSP plugins (lspconfig, mason, treesitter)
+      ├── navigation/      # neo-tree file tree
       ├── tools/           # toggleterm terminal
 │       └── ui/              # UI plugins (lualine, bufferline, etc.)
 ```
@@ -177,11 +178,13 @@ nvim/
 | `<leader>sq` | Close current split |
 | `<leader>so` | Close other splits |
 
-### File Explorer & Terminal
+### File Explorer, Search & Terminal
 
 | Key | Mode | Description |
 |-----|------|-------------|
-| `<leader>e` | Normal | File picker (Telescope, search is fuzzy, `rg` backed) |
+| `<leader>e` | Normal | Toggle neo-tree file tree |
+| `<leader>sf` | Normal | Search files (compact Telescope, `rg` backed) |
+| `<leader>sg` | Normal | Search by grep (compact Telescope live_grep) |
 | `<C-\>` | Normal/Terminal | Toggle terminal (toggleterm.nvim) |
 
 ### Line Movement
@@ -376,6 +379,7 @@ To change provider, use `<leader>as` or configure the default adapter in `lua/pl
 | C/C++ | clangd | clang-format | Autocompletion, diagnostics, on-demand install |
 | PHP | intelephense | — | Autocompletion, diagnostics, on-demand install |
 | Rust | rust_analyzer | rustfmt | Autocompletion, diagnostics, on-demand install |
+| Java | jdtls | - | Autocompletion, diagnostics, on-demand install (needs `openjdk-25`) |
 | Kotlin | kotlin_language_server | ktfmt | Autocompletion, diagnostics, on-demand install |
 | SQL | sqls | pg_format | SQL formatting, on-demand install |
 | JSON | jsonls | Prettier | Autocompletion, formatting |
@@ -418,6 +422,13 @@ LSP servers for Python, Go, C/C++, PHP, Rust, Kotlin, SQL, and others are **inst
 2. Installs the LSP server and formatters via Mason
 3. Installs the Treesitter parser
 4. Enables the LSP once the binary is available
+
+Notes on the lightweight trio:
+- **Java**: `jdtls` runs on the JVM and needs `pkg install openjdk-25`; it is started with a
+  384 MB heap cap so it fits on a phone.
+- **Python**: `pyright` comes from npm (`npm install -g pyright`), no Mason download.
+- **Rust**: `rust-analyzer` comes from the Termux package (`pkg install rust-analyzer`), and
+  `cargo check` on save plus build scripts are disabled to keep the load down.
 
 Manual reinstall for any language: `:ReinstallLang {lang}` (e.g., `:ReinstallLang python`)
 

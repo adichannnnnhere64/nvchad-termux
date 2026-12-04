@@ -131,6 +131,7 @@ local on_demand = {
   javascriptreact =  { server = "ts_ls", mason = "typescript-language-server", bin = "typescript-language-server",     ts = "tsx",         pkg = "nodejs-lts", mason_fmt = { "prettier" } },
   typescriptreact =  { server = "ts_ls", mason = "typescript-language-server", bin = "typescript-language-server",     ts = "tsx",         pkg = "nodejs-lts", mason_fmt = { "prettier" } },
   sql =              { server = "sqls", mason = "sqls", bin = "sqls",                                               ts = "sql",        pkg = nil,               mason_fmt = {} },
+  java =             { server = "jdtls",   mason = "jdtls",   bin = "jdtls",                             ts = "java",        pkg = nil,               mason_fmt = {} },
   kotlin =           { server = "kotlin_language_server", mason = "kotlin-language-server", bin = "kotlin-language-server", ts = "kotlin", pkg = nil, mason_fmt = { "ktfmt" } },
 }
 
@@ -142,6 +143,23 @@ for _, cfg in pairs(on_demand) do
     capabilities = nvlsp.capabilities,
   })
 end
+
+-- Lightweight JVM settings for jdtls: the phone cannot give it a desktop heap.
+-- JDTLS_JVM_ARGS is the knob nvim-lspconfig turns into --jvm-arg flags, so the
+-- server keeps its own -data workspace argument.
+vim.lsp.config("jdtls", {
+  cmd_env = { JDTLS_JVM_ARGS = "-Xms64m -Xmx384m -XX:+UseSerialGC" },
+})
+
+-- Keep rust-analyzer from spending CPU/RAM on cargo check and build scripts.
+vim.lsp.config("rust_analyzer", {
+  settings = {
+    ["rust-analyzer"] = {
+      checkOnSave = false,
+      cargo = { buildScripts = { enable = false } },
+    },
+  },
+})
 
 -- Avoid installing the same Mason package twice
 local lazy_installing = {}
@@ -287,7 +305,7 @@ vim.api.nvim_create_user_command("ReinstallLang", function(args)
   local ft = args.args
   local cfg = on_demand[ft]
   if not cfg then
-    vim.notify("Language not supported. Use: python, go, c, cpp, cs, php, rust, lua, bash, sh, zsh, html, css, json, yaml, dockerfile, javascript, typescript, javascriptreact, typescriptreact, sql, kotlin", vim.log.levels.ERROR)
+    vim.notify("Language not supported. Use: python, go, c, cpp, cs, java, php, rust, lua, bash, sh, zsh, html, css, json, yaml, dockerfile, javascript, typescript, javascriptreact, typescriptreact, sql, kotlin", vim.log.levels.ERROR)
     return
   end
 

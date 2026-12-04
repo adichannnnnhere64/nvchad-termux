@@ -68,17 +68,28 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Find help" })
 -- ============================================
 -- File explorer (oil.nvim) and terminal (toggleterm)
 -- ============================================
--- File picker: an ordinary Telescope popup over the project, not a directory
--- modal. `--hidden` keeps dotfiles in reach, `!.git/` keeps the repo internals
--- out, and rg still honours .gitignore.
-map("n", "<leader>e", function()
-  require("telescope.builtin").find_files {
-    find_command = { "rg", "--files", "--hidden", "--glob", "!.git/" },
-    -- compact picker: prompt + list only, no preview pane
+-- File tree on <leader>e, pickers on <leader>sf / <leader>sg
+map("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file tree (neo-tree)" })
+
+-- Compact Telescope popups: prompt + list, no preview pane, roomy enough for a
+-- phone screen. `--hidden` keeps dotfiles in reach, `!.git/` skips repo internals,
+-- and rg still honours .gitignore.
+local function compact(opts)
+  return vim.tbl_deep_extend("force", {
     previewer = false,
-    layout_config = { width = 0.9, height = 0.45, prompt_position = "top" },
-  }
-end, { desc = "Find files (picker)" })
+    layout_config = { width = 0.92, height = 0.5, prompt_position = "top" },
+  }, opts or {})
+end
+
+map("n", "<leader>sf", function()
+  require("telescope.builtin").find_files(compact {
+    find_command = { "rg", "--files", "--hidden", "--glob", "!.git/" },
+  })
+end, { desc = "[S]earch [F]iles" })
+
+map("n", "<leader>sg", function()
+  require("telescope.builtin").live_grep(compact())
+end, { desc = "[S]earch by [G]rep" })
 -- toggleterm checks win_gettype() of the current window, so toggling from any
 -- float (picker, notify, ufo) fails; step back to a normal window first.
 local function toggle_terminal()
