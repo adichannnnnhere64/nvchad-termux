@@ -148,6 +148,8 @@ nvim/
 │       ├── completion/      # Completion plugins (nvim-cmp, LuaSnip)
 │       ├── formatting/      # Formatting plugins (conform.nvim)
 │       ├── lsp/             # LSP plugins (lspconfig, mason, treesitter)
+      ├── navigation/      # oil.nvim file explorer
+      ├── tools/           # toggleterm terminal
 │       └── ui/              # UI plugins (lualine, bufferline, etc.)
 ```
 
@@ -175,6 +177,14 @@ nvim/
 | `<leader>sh` | Split horizontally |
 | `<leader>sq` | Close current split |
 | `<leader>so` | Close other splits |
+
+### File Explorer & Terminal
+
+| Key | Mode | Description |
+|-----|------|-------------|
+| `<leader>e` | Normal | Toggle oil.nvim file explorer (floating) |
+| `-` | Normal | Open the parent directory in oil.nvim |
+| `<C-\>` | Normal/Terminal | Toggle terminal (toggleterm.nvim) |
 
 ### Line Movement
 

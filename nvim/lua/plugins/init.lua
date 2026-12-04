@@ -14,6 +14,12 @@ return {
   -- Import UI plugins
   { import = "plugins.ui" },
 
+  -- Import navigation plugins (oil.nvim)
+  { import = "plugins.navigation" },
+
+  -- Import tool plugins (toggleterm)
+  { import = "plugins.tools" },
+
   -- Import AI plugins
   { import = "plugins.ai" },
 }

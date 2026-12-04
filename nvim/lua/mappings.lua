@@ -66,6 +66,13 @@ map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Find buffers" })
 map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Find help" })
 
 -- ============================================
+-- File explorer (oil.nvim) and terminal (toggleterm)
+-- ============================================
+map("n", "<leader>e", "<cmd>Oil --float<CR>", { desc = "Toggle Oil file explorer" })
+map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory in Oil" })
+map({ "n", "t" }, "<C-\\>", "<cmd>ToggleTerm direction=horizontal<CR>", { desc = "Toggle terminal" })
+
+-- ============================================
 -- Splits and windows
 -- ============================================
 map("n", "<leader>sv", "<C-w>v", { desc = "Split vertically" })
@@ -78,7 +85,7 @@ map("n", "<leader>so", ":only<CR>", { desc = "Close other splits" })
 -- ============================================
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
 map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
-map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostic list" })
 
 -- ============================================
