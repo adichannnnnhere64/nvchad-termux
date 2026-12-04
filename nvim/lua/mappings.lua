@@ -68,10 +68,16 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Find help" })
 -- ============================================
 -- File explorer (oil.nvim) and terminal (toggleterm)
 -- ============================================
-map("n", "<leader>e", "<cmd>Oil --float<CR>", { desc = "Toggle Oil file explorer" })
-map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory in Oil" })
--- toggleterm checks win_gettype() of the current window, so toggling from a
--- float (e.g. the oil explorer) fails; step back to a normal window first.
+-- File picker: an ordinary Telescope popup over the project, not a directory
+-- modal. `--hidden` keeps dotfiles in reach, `!.git/` keeps the repo internals
+-- out, and rg still honours .gitignore.
+map("n", "<leader>e", function()
+  require("telescope.builtin").find_files {
+    find_command = { "rg", "--files", "--hidden", "--glob", "!.git/" },
+  }
+end, { desc = "Find files (picker)" })
+-- toggleterm checks win_gettype() of the current window, so toggling from any
+-- float (picker, notify, ufo) fails; step back to a normal window first.
 local function toggle_terminal()
   if vim.fn.win_gettype() == "popup" then
     vim.cmd("wincmd p")

@@ -148,7 +148,6 @@ nvim/
 │       ├── completion/      # Completion plugins (nvim-cmp, LuaSnip)
 │       ├── formatting/      # Formatting plugins (conform.nvim)
 │       ├── lsp/             # LSP plugins (lspconfig, mason, treesitter)
-      ├── navigation/      # oil.nvim file explorer
       ├── tools/           # toggleterm terminal
 │       └── ui/              # UI plugins (lualine, bufferline, etc.)
 ```
@@ -182,8 +181,7 @@ nvim/
 
 | Key | Mode | Description |
 |-----|------|-------------|
-| `<leader>e` | Normal | Toggle oil.nvim file explorer (floating) |
-| `-` | Normal | Open the parent directory in oil.nvim |
+| `<leader>e` | Normal | File picker (Telescope, search is fuzzy, `rg` backed) |
 | `<C-\>` | Normal/Terminal | Toggle terminal (toggleterm.nvim) |
 
 ### Line Movement
