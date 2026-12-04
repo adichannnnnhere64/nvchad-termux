@@ -11,6 +11,7 @@ local opts = { noremap = true, silent = true }
 -- Command mode
 map("n", ";", ":", { desc = "Enter command mode" })
 map("i", "jk", "<ESC>", { desc = "Exit insert mode" })
+map("t", "jk", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 
 -- Move lines
 map("n", "<A-j>", "<Esc>:m .+1<CR>==", { desc = "Move line down" })

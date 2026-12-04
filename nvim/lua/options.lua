@@ -124,3 +124,19 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     -- vim.cmd([[%s/\s\+$//e]])
   end,
 })
+
+-- Android kills Neovim without notice, so swap files for the same buffer are
+-- left behind. The "ATTENTION ... swap file exists" dialog then aborts whatever
+-- Lua ran the open (neo-tree on <CR>, pickers, ...) with E325. Open the buffer
+-- anyway and keep a visible warning instead of blocking on the dialog.
+vim.api.nvim_create_autocmd("SwapExists", {
+  desc = "Never block on a swap-file dialog",
+  callback = function()
+    local name = vim.fn.fnamemodify(vim.fn.expand("<afile>"), ":t")
+    vim.v.swapchoice = "e"
+    vim.notify(
+      ("Swap file found for %s, editing anyway. Old copy: :recover, or clear ~/.local/state/nvim/swap"):format(name),
+      vim.log.levels.WARN
+    )
+  end,
+})
