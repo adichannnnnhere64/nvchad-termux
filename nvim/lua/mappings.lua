@@ -70,7 +70,16 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Find help" })
 -- ============================================
 map("n", "<leader>e", "<cmd>Oil --float<CR>", { desc = "Toggle Oil file explorer" })
 map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory in Oil" })
-map({ "n", "t" }, "<C-\\>", "<cmd>ToggleTerm direction=horizontal<CR>", { desc = "Toggle terminal" })
+-- toggleterm checks win_gettype() of the current window, so toggling from a
+-- float (e.g. the oil explorer) fails; step back to a normal window first.
+local function toggle_terminal()
+  if vim.fn.win_gettype() == "popup" then
+    vim.cmd("wincmd p")
+  end
+  vim.cmd("ToggleTerm direction=horizontal")
+end
+
+map({ "n", "t" }, "<C-\\>", toggle_terminal, { desc = "Toggle terminal" })
 
 -- ============================================
 -- Splits and windows
