@@ -74,6 +74,9 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Find help" })
 map("n", "<leader>e", function()
   require("telescope.builtin").find_files {
     find_command = { "rg", "--files", "--hidden", "--glob", "!.git/" },
+    -- compact picker: prompt + list only, no preview pane
+    previewer = false,
+    layout_config = { width = 0.9, height = 0.45, prompt_position = "top" },
   }
 end, { desc = "Find files (picker)" })
 -- toggleterm checks win_gettype() of the current window, so toggling from any
