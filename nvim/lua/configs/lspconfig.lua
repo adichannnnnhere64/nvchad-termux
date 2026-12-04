@@ -114,6 +114,20 @@ local function ensure_termux_pkg(pkg_names, cb)
   install_next(1)
 end
 
+-- Find the project virtualenv for a Python buffer. `uv` and `python -m venv`
+-- both put an interpreter at <venv>/bin/python.
+local function find_python_venv(root)
+  local candidates = {
+    root .. "/.venv",
+    root .. "/venv",
+    root .. "/env",
+    vim.env.VIRTUAL_ENV,
+  }
+  for _, dir in ipairs(candidates) do
+    if dir and dir ~= "" and vim.fn.executable(dir .. "/bin/python") == 1 then return dir end
+  end
+end
+
 -- ============================================
 -- On-demand servers (installed when opening the file)
 -- ============================================
@@ -203,6 +217,26 @@ vim.api.nvim_create_autocmd("FileType", {
           vim.notify(string.format("%s ready", cfg.server), vim.log.levels.INFO)
         end
       end))
+    end
+
+    -- Python: hand pyright the project virtualenv explicitly. Its own
+    -- auto-detection misses uv's .venv on Termux, so `import pytest` is
+    -- reported as unresolved even when pytest is installed there.
+    if cfg.server == "pyright" then
+      local root = vim.fs.root(buf, { "pyproject.toml", "uv.lock", "setup.py", "setup.cfg", "requirements.txt", ".git" })
+        or vim.fn.getcwd()
+      local venv = find_python_venv(root)
+      local system_python = vim.fn.exepath "python3"
+      if system_python == "" then system_python = "python3" end
+      vim.lsp.config("pyright", {
+        settings = {
+          python = {
+            pythonPath = venv and (venv .. "/bin/python") or system_python,
+            venvPath = venv and vim.fn.fnamemodify(venv, ":h") or nil,
+            venv = venv and vim.fn.fnamemodify(venv, ":t") or nil,
+          },
+        },
+      })
     end
 
     -- 0. Install language runtime via Termux if needed

@@ -430,6 +430,10 @@ Notes on the lightweight trio:
 - **Rust**: `rust-analyzer` comes from the Termux package (`pkg install rust-analyzer`), and
   `cargo check` on save plus build scripts are disabled to keep the load down.
 
+- **Python virtualenvs**: pyright is pointed at the project's venv
+  (`./.venv`, `./venv`, `./env`, or `$VIRTUAL_ENV`), so `uv add --dev pytest`
+  is enough for `import pytest` to resolve — no `pyrightconfig.json` needed.
+
 Manual reinstall for any language: `:ReinstallLang {lang}` (e.g., `:ReinstallLang python`)
 
 ### Inlay Hints (TypeScript/JavaScript)
